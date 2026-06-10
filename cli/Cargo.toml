@@ -1,0 +1,12 @@
+[package]
+name = "cli"
+version.workspace = true
+edition.workspace = true
+
+[[bin]]
+name = "pang"
+path = "src/main.rs"
+
+[dependencies]
+clap.workspace = true
+pang-core = { path = "../pang-core" }
