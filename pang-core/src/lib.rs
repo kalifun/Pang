@@ -1,4 +1,5 @@
 pub mod error;
 pub mod format;
-mod safety;
+pub mod oplog;
+pub mod safety;
 pub mod scanner;
