@@ -6,3 +6,4 @@ pub mod safety;
 pub mod scanner;
 pub mod size;
 pub mod trash_op;
+pub mod whitelist;

@@ -16,6 +16,10 @@ impl Cleaner for SystemCacheCleaner {
     }
 
     fn clean(&self, dry_run: bool) -> Result<u64, PangError> {
+        if dry_run {
+            return self.estimate();
+        }
+
         let mut total = 0u64;
         for dir in SYSTEM_CACHE_DIRS {
             let path = Path::new(dir);
@@ -31,14 +35,10 @@ impl Cleaner for SystemCacheCleaner {
                 .filter_map(|e| e.ok())
             {
                 let size = path_size(entry.path());
-                if dry_run {
-                    total += size;
-                } else {
-                    let config = TrashConfig::new(Trash);
-                    match crate::trash_op::trash_path(entry.path(), &config) {
-                        Ok(_) => total += size,
-                        Err(e) => eprintln!("  ⚠️  跳过 {}: {}", entry.path().display(), e),
-                    }
+                let config = TrashConfig::new(Trash);
+                match crate::trash_op::trash_path(entry.path(), &config) {
+                    Ok(_) => total += size,
+                    Err(e) => eprintln!("  ⚠️  跳过 {}: {}", entry.path().display(), e),
                 }
             }
         }
